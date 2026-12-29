@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز تلاع العلي لتعليم القيادة — امتحان النظري (الفئة الثالثة والرابعة)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --surface-alt: #f9fbfe;
+      --primary: #0f3d68;
+      --primary-dark: #092744;
+      --primary-light: #e6eff8;
+      --accent: #b45309;
+      --success: #0f766e;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --text: #102033;
+      --muted: #52637a;
+      --border: #d7e1ec;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(15, 61, 104, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    header.site-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #dbeafe;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-label {
+      font-size: 0.82rem;
+      color: #bfdbfe;
+      display: block;
+    }
+
+    .phone-link {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .phone-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #b7c7d9;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-light-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light-outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .header-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select.control-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .sound-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .section-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: right;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .section-box:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .section-box.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .section-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-pill {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .question-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .question-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sign-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .sign-svg-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 8px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 3px 10px rgba(15, 61, 104, 0.05);
+    }
+
+    .sign-svg-wrap.small {
+      width: 84px;
+      height: 84px;
+      margin: 0 0 10px;
+      padding: 5px;
+    }
+
+    .sign-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sign-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .sign-group {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-cat-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .q-text {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #064e3b;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.ok {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: #064e3b;
+    }
+
+    .feedback-box.err {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .q-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .palette-btn {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .palette-btn.current {
+      outline: 2px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .palette-btn.answered {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .palette-btn.p-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .palette-btn.p-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .signs-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .signs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .guide-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface-alt);
+    }
+
+    .result-banner {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border);
+    }
+
+    .result-banner.pass {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #064e3b;
+    }
+
+    .result-banner.fail {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+
+    footer.site-footer {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">مركز تلاع العلي لتعليم القيادة</h1>
+          <p class="brand-sub">منصة الامتحان النظري والتدريب الشامل — الفئة الثالثة والرابعة فقط (بدون مؤقت زمني)</p>
+        </div>
+        <div class="contact-card">
+          <div>
+            <span class="contact-label">هاتف مركز تلاع العلي لتعليم القيادة</span>
+            <a class="phone-link" href="tel:0790952606">07 9095 2606</a>
+          </div>
+          <button type="button" class="btn btn-light-outline" id="copyPhoneBtn">نسخ الرقم</button>
+          <a class="btn btn-light-outline" href="tel:0790952606">اتصال</a>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="badges-row">
+          <span class="badge">الفئة الثالثة والرابعة</span>
+          <span class="badge">٤٢٠ سؤالاً عبر ٧ أقسام</span>
+          <span class="badge">الاختبار الشامل: ٦٠ سؤالاً (النجاح من ٥١)</span>
+          <span class="badge">بدون مؤقت</span>
+        </div>
+        <div class="sound-controls">
+          <button type="button" class="btn btn-light-outline" id="toggleSoundBtn">الأصوات: مفعّلة</button>
+          <button type="button" class="btn btn-light-outline" id="testSoundBtn">تجربة الصوت</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="أقسام الموقع">
+      <button type="button" class="nav-tab active" data-tab="examTab">الامتحان والتدريب</button>
+      <button type="button" class="nav-tab" data-tab="signsTab">دليل الشواخص (الفئة ٣ و ٤)</button>
+      <button type="button" class="nav-tab" data-tab="reviewTab">النتيجة والمراجعة</button>
+    </nav>
+
+    <section id="examTab">
+      <div class="card">
+        <h2 class="card-title">الأقسام السبعة لبنك الأسئلة (الفئة الثالثة والرابعة)</h2>
+        <div class="sections-grid" id="sectionsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">إعدادات الجلسة والتصحيح</h2>
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="modeSelect">نمط الجلسة</label>
+            <select id="modeSelect" class="control-select">
+              <option value="section">تدريب حسب القسم المختار</option>
+              <option value="full60">الاختبار الشامل (٦٠ سؤالاً — النجاح ٥١/٦٠)</option>
+              <option value="all420">كافة الأسئلة (٤٢٠ سؤالاً)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="gradingSelect">نظام تصحيح الإجابات</label>
+            <select id="gradingSelect" class="control-select">
+              <option value="instant">تصحيح فوري مع الشرح بعد كل إجابة</option>
+              <option value="end">تصحيح شامل عند إنهاء الامتحان</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>إجراءات الجلسة</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary" id="startNewSessionBtn">بدء جلسة جديدة</button>
+              <button type="button" class="btn btn-accent" id="finishExamBtn">إنهاء وتصحيح الامتحان</button>
+              <button type="button" class="btn" id="resetCurrentBtn">إعادة ضبط</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-pill">
+            <span class="stat-val" id="statTotalQ">0</span>
+            <span class="stat-lbl">أسئلة الجلسة</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val" id="statAnswered">0</span>
+            <span class="stat-lbl">تمت الإجابة</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val" id="statCorrect">0</span>
+            <span class="stat-lbl">صحيحة</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val" id="statWrong">0</span>
+            <span class="stat-lbl">خاطئة</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val">بلا مؤقت</span>
+            <span class="stat-lbl">الوقت مفتوح</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="question-layout">
+          <aside class="sign-card" id="signBox"></aside>
+
+          <div>
+            <div class="q-header">
+              <span class="q-cat-tag" id="qCategoryTag"></span>
+              <span class="q-num" id="qNumberLabel"></span>
+            </div>
+            <h3 class="q-text" id="qText"></h3>
+            <div class="options-list" id="optionsList"></div>
+            <div id="feedbackContainer"></div>
+
+            <div class="q-nav-bar">
+              <button type="button" class="btn" id="prevBtn">السؤال السابق</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="clearAnsBtn">مسح الإجابة</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">السؤال التالي</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+          <strong style="font-size:0.9rem; color:var(--muted);">التنقل السريع بين أسئلة الجلسة:</strong>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="signsTab" class="hidden">
+      <div class="card">
+        <h2 class="card-title">دليل الشواخص المرورية للفئتين الثالثة والرابعة</h2>
+        <p style="margin-top:0; color:var(--muted); font-size:0.92rem;">
+          صور ورموز الشواخص المرورية المصنفة حسب مجموعاتها للفئتين الثالثة والرابعة.
+        </p>
+        <div class="signs-filter-bar" id="signsFilterBar"></div>
+        <div class="signs-grid" id="signsGuideGrid"></div>
+      </div>
+    </section>
+
+    <section id="reviewTab" class="hidden">
+      <div class="card">
+        <h2 class="card-title">نتيجة الامتحان ومراجعة الإجابات</h2>
+        <div id="reviewSummary"></div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>مركز تلاع العلي لتعليم القيادة</strong> — تدريب الفئة الثالثة والرابعة (الفحص النظري).
+      </div>
+      <div>
+        للتواصل والاستفسار: <a class="phone-link" style="color:var(--primary); font-size:0.95rem;" href="tel:0790952606">07 9095 2606</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "tla_al_ali_exam_state_v2";
+
+      const SECTIONS = [
+        { id: "signs", name: "الشواخص المرورية", desc: "تحذيرية، أولوية، منع، إلزامية، وإرشادية" },
+        { id: "priority", name: "الأولويات والتقاطعات", desc: "التقاطعات، الدوار، اليمين واليسار، والمركبات الطارئة" },
+        { id: "rules", name: "قواعد السير والترخيص", desc: "فئات الرخصة الثالثة والرابعة، المسارب، والتجاوز" },
+        { id: "speed", name: "السرعات ومسافات الأمان", desc: "الحدود الآمنة، التوقف، ومسافة الوقوف" },
+        { id: "markings", name: "الخطوط الأرضية والإشارات", desc: "الخطوط المتصلة والمتقطعة، الإشارات الضوئية والشرطي" },
+        { id: "mechanics", name: "ميكانيك وسلامة المركبة", desc: "الإطارات، المكابح، الأضواء، والزيوت والسوائل" },
+        { id: "safety", name: "القيادة الآمنة والظروف الجوية", desc: "المطر والضباب والليل، المشاة، والقيادة الدفاعية" }
+      ];
+
+      const SIGNS_CATALOG = [
+        { id: "stop", code: "قف", name: "شاخصة قف", group: "شواخص الأولوية", kind: "priority", shape: "octagon", rule: "الوقوف التام دائماً خلف خط الوقوف أو قبل التقاطع وإعطاء الأولوية لمن له حق المرور." },
+        { id: "yield", code: "أولوية", name: "شاخصة أعطِ الأولوية", group: "شواخص الأولوية", kind: "priority", shape: "inv-triangle", rule: "تخفيف السرعة والوقوف إذا لزم الأمر لإعطاء الأولوية للمركبات القادمة في الطريق المتقاطع." },
+        { id: "priority-road", code: "طريق أولوية", name: "شاخصة طريق ذو أولوية", group: "شواخص الأولوية", kind: "priority", shape: "diamond", rule: "تدل على أن لك الأولوية على الطرق الفرعية المتقاطعة حتى نهاية منطقة الأولوية." },
+        { id: "end-priority", code: "نهاية أولوية", name: "شاخصة نهاية الطريق ذي الأولوية", group: "شواخص الأولوية", kind: "priority", shape: "diamond-slash", rule: "تنبه إلى انتهاء أفضلية المرور على الطريق والعودة للقواعد العامة للتقاطعات." },
+        { id: "priority-you", code: "أولوية لك", name: "شاخصة أفضلية المرور لك", group: "شواخص الأولوية", kind: "priority", shape: "rect-arrow-up", rule: "تمنحك الأفضلية في الممرات الضيقة مقارنة بالقادمين من الاتجاه المقابل." },
+        { id: "priority-oncoming", code: "أولوية للقادم", name: "شاخصة الأولوية للقادمين من الجهة المقابلة", group: "شواخص الأولوية", kind: "priority", shape: "circle-dual", rule: "تُلزمك بالانتظار والسماح للمركبات القادمة من الجهة المقابلة بالمرور أولاً." },
+        { id: "no-both", code: "ممنوع اتجاهين", name: "شاخصة ممنوع مرور المركبات بالاتجاهين", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-red", rule: "يُمنع دخول المركبات من كلا الاتجاهين إلى الطريق المشار إليه." },
+        { id: "no-entry", code: "ممنوع المرور", name: "شاخصة ممنوع المرور", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "no-entry-bar", rule: "يُمنع الدخول في هذا الاتجاه (دخول ممنوع للمركبات)." },
+        { id: "no-uturn", code: "ممنوع الدوران", name: "شاخصة ممنوع الدوران (U-Turn)", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-uturn", rule: "يُمنع الالتفاف للخلف بزاوية ١٨٠ درجة عند هذه الشاخصة." },
+        { id: "no-left", code: "ممنوع يسار", name: "شاخصة ممنوع الانعطاف إلى اليسار", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-no-left", rule: "يُمنع الانعطاف نحو اليسار عند التقاطع أو المخرج." },
+        { id: "no-right", code: "ممنوع يمين", name: "شاخصة ممنوع الانعطاف إلى اليمين", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-no-right", rule: "يُمنع الانعطاف نحو اليمين عند التقاطع أو المخرج." },
+        { id: "no-overtake", code: "ممنوع التجاوز", name: "شاخصة ممنوع التجاوز", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-no-overtake", rule: "يُمنع تجاوز المركبات الآلية في المقطع المحدد." },
+        { id: "end-overtake", code: "نهاية التجاوز", name: "شاخصة نهاية منطقة منع التجاوز", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "slash-gray", rule: "تعلن انتهاء حظر التجاوز مع ضرورة التأكد التام من خلو الطريق وأمان الرؤية." },
+        { id: "end-ban", code: "نهاية المنع", name: "شاخصة نهاية منطقة المنع", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "slash-gray", rule: "تدل على انتهاء القيود السابقة المفروضة في هذا المقطع." },
+        { id: "speed-limit", code: "60", name: "شاخصة السرعة القصوى", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-speed", rule: "تحدد الحد الأقصى المسموح للسرعة ولا يجوز تجاوزه تحت أي ظرف." },
+        { id: "no-stop-park", code: "ممنوع الوقوف والتوقف", name: "شاخصة ممنوع الوقوف والتوقف", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-cross", rule: "يُمنع الوقوف أو التوقف كلياً حتى لإنزال أو تحميل ركاب لفترة قصيرة." },
+        { id: "no-park", code: "ممنوع الوقوف", name: "شاخصة ممنوع الوقوف", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-slash", rule: "يُمنع ترك المركبة متوقفة لفترات، بينما يُسمح بالتوقف المؤقت لصعود/نزول الركاب إذا لم يُعِق السير." },
+        { id: "no-horn", code: "ممنوع زامور", name: "شاخصة ممنوع استعمال الزامور", group: "شواخص المنع والتقييد", kind: "prohibition", shape: "circle-horn", rule: "يُمنع إطلاق المنبه الصوتي إلا في حالات الخطر الفوري لتفادي حادث." },
+        { id: "mand-right", code: "إجباري يمين", name: "شاخصة اتجاه إجباري إلى اليمين", group: "الشواخص الإلزامية", kind: "mandatory", shape: "blue-right", rule: "تُلزم السائق بالاتجاه إلى اليمين فقط." },
+        { id: "mand-turn", code: "انعطاف يمين/يسار", name: "شاخصة انعطاف إجباري نحو اليمين أو اليسار", group: "الشواخص الإلزامية", kind: "mandatory", shape: "blue-turn", rule: "تُلزم السائق بالانعطاف يميناً أو يساراً دون الاستمرار للأمام." },
+        { id: "mand-roundabout", code: "دوار إجباري", name: "شاخصة اتجاه إجباري دائري (دوار)", group: "الشواخص الإلزامية", kind: "mandatory", shape: "blue-roundabout", rule: "تُلزم بالدوران حول الجزيرة الدائرية عكس عقارب الساعة." },
+        { id: "mand-uturn", code: "التفاف للخلف", name: "شاخصة الالتفاف للخلف", group: "الشواخص الإلزامية", kind: "mandatory", shape: "blue-uturn", rule: "تحدد مسار الالتفاف للخلف المسموح والمنظم." },
+        { id: "mand-ped", code: "ممر مشاة إجباري", name: "شاخصة ممر إلزامي للمشاة", group: "الشواخص الإلزامية", kind: "mandatory", shape: "blue-ped", rule: "تخصص المسار للمشاة ويُمنع دخول المركبات عليه." },
+        { id: "warn-curves", code: "منعطفات", name: "شاخصة منعطفات متتالية", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-curve", rule: "تحذير مسبق من سلسلة منعطفات؛ يجب خفض السرعة قبل الدخول وعدم التجاوز." },
+        { id: "warn-narrow", code: "الطريق يضيق", name: "شاخصة الطريق يضيق", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-generic", rule: "تنبه إلى تضيق عرض الطريق وضرورة الانتباه والاندماج الآمن." },
+        { id: "warn-hazard", code: "أخطار مختلفة", name: "شاخصة أخطار مختلفة", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-bang", rule: "تحذير عام من خطر غير مألوف أو متغير يتطلب الحذر وخفض السرعة." },
+        { id: "warn-cross", code: "تقاطع متكافئ", name: "شاخصة تقاطع متكافئ الحقوق", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-cross", rule: "تقاطع طرق متساوية الأهمية؛ تُطبق قواعد الأولوية بحذر شديد." },
+        { id: "warn-two-way", code: "اتجاهان", name: "شاخصة طريق ذو اتجاهين", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-generic", rule: "تنبه إلى وجود حركة سير قادمة في الاتجاه المعاكس." },
+        { id: "warn-roundabout", code: "أمامك دوار", name: "شاخصة أمامك دوار", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-roundabout", rule: "تحذير من اقتراب دوار؛ خفّف السرعة واستعد لإعطاء الأولوية لمن بداخل الدوار." },
+        { id: "warn-slope", code: "منحدر شديد", name: "شاخصة منحدر شديد", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-slope", rule: "تنبه إلى هبوط حاد؛ استخدم غياراً عكسياً مناسباً لتخفيف الضغط عن المكابح." },
+        { id: "warn-slippery", code: "طريق زلقة", name: "شاخصة طريق زلقة", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-slippery", rule: "احتمال انزلاق المركبة؛ تجنب الفرملة المفاجئة أو المناورات الحادة." },
+        { id: "warn-bump", code: "أمامك مطب", name: "شاخصة أمامك مطب", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-bump", rule: "وجود مطب صناعي؛ خفّف السرعة قبل الوصول إليه لحماية المركبة والركاب." },
+        { id: "warn-school", code: "طلاب مدارس", name: "شاخصة وجود طلاب مدارس", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-ped", rule: "قرب منطقة مدارس؛ ضاعف الانتباه وتوقع عبور مفاجئ للمشاة والطلاب." },
+        { id: "warn-works", code: "أعمال طريق", name: "شاخصة أعمال على الطريق", group: "الشواخص التحذيرية", kind: "warning", shape: "warn-works", rule: "وجود أشغال أو صيانة؛ التزم بالمسارب المؤقتة والسرعات المخفضة." },
+        { id: "guide-ped", code: "ممر مشاة", name: "شاخصة ممر مشاة", group: "الشواخص الإرشادية", kind: "guide", shape: "guide-ped", rule: "تشير إلى موقع ممر عبور المشاة؛ يجب تهدئة السرعة وإعطاء الأولوية للمشاة." },
+        { id: "guide-highway", code: "بداية أوتوستراد", name: "شاخصة بداية الأوتوستراد", group: "الشواخص الإرشادية", kind: "guide", shape: "guide-box", rule: "تدل على بداية طريق سريع متعدد المسارب يخضع لقواعد الأوتوستراد." },
+        { id: "guide-end-hwy", code: "نهاية أوتوستراد", name: "شاخصة نهاية الأوتوستراد", group: "الشواخص الإرشادية", kind: "guide", shape: "guide-box", rule: "تدل على انتهاء الأوتوستراد والعودة للطرق العادية." },
+        { id: "guide-park", code: "موقف مركبات", name: "شاخصة موقف مركبات", group: "الشواخص الإرشادية", kind: "guide", shape: "guide-park", rule: "ترشد إلى مكان مخصص لاصطفاف المركبات." },
+        { id: "guide-disabled", code: "موقف ذوي إعاقة", name: "شاخصة موقف لذوي الاحتياجات الخاصة", group: "الشواخص الإرشادية", kind: "guide", shape: "guide-disabled", rule: "مخصص حصراً للمركبات المصرح لها والمخصصة لذوي الاحتياجات الخاصة." }
+      ];
+
+      function renderSignSvg(sign) {
+        const s = sign.shape || "guide-box";
+        if (s === "octagon") {
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <polygon points="30,8 70,8 92,30 92,70 70,92 30,92 8,70 8,30" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+            <polygon points="32,14 68,14 86,32 86,68 68,86 32,86 14,68 14,32" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="50" y="59" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900" font-family="Tahoma, Arial">قف</text>
+          </svg>`;
+        }
+        if (s === "inv-triangle") {
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <polygon points="10,16 90,16 50,88" fill="#ffffff" stroke="#dc2626" stroke-width="9" stroke-linejoin="round"/>
+            <text x="50" y="47" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="800" font-family="Tahoma, Arial">أولوية</text>
+          </svg>`;
+        }
+        if (s === "diamond" || s === "diamond-slash") {
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <polygon points="50,10 90,50 50,90 10,50" fill="#facc15" stroke="#111827" stroke-width="4"/>
+            <polygon points="50,18 82,50 50,82 18,50" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            ${s === "diamond-slash" ? '<line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="5"/>' : '<circle cx="50" cy="50" r="10" fill="#d97706"/>'}
+          </svg>`;
+        }
+        if (s.startsWith("warn-")) {
+          let inner = `<text x="50" y="68" text-anchor="middle" fill="#111827" font-size="30" font-weight="900" font-family="Tahoma, Arial">!</text>`;
+          if (s === "warn-curve") {
+            inner = `<path d="M44 74 C44 56, 62 54, 56 38" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/><polygon points="50,42 62,38 55,29" fill="#111827"/>`;
+          } else if (s === "warn-cross") {
+            inner = `<line x1="50" y1="34" x2="50" y2="74" stroke="#111827" stroke-width="5"/><line x1="34" y1="54" x2="66" y2="54" stroke="#111827" stroke-width="5"/>`;
+          } else if (s === "warn-roundabout") {
+            inner = `<circle cx="50" cy="56" r="12" fill="none" stroke="#111827" stroke-width="4.5"/><path d="M50 32 V43" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>`;
+          } else if (s === "warn-slope") {
+            inner = `<polygon points="28,44 72,68 28,68" fill="#111827"/><text x="43" y="64" fill="#facc15" font-size="11" font-weight="800">12%</text>`;
+          } else if (s === "warn-slippery") {
+            inner = `<path d="M32 54 Q42 46 52 54 T72 54" fill="none" stroke="#111827" stroke-width="4"/><path d="M32 66 Q42 58 52 66 T72 66" fill="none" stroke="#111827" stroke-width="4"/>`;
+          } else if (s === "warn-bump") {
+            inner = `<path d="M28 66 Q50 42 72 66" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/>`;
+          } else if (s === "warn-ped") {
+            inner = `<circle cx="50" cy="40" r="5" fill="#111827"/><path d="M50 46 V60 L42 72 M50 60 L58 72 M40 50 H60" stroke="#111827" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+          } else if (s === "warn-works") {
+            inner = `<rect x="34" y="48" width="32" height="18" rx="3" fill="#dc2626"/><line x1="38" y1="66" x2="38" y2="74" stroke="#111827" stroke-width="3.5"/><line x1="62" y1="66" x2="62" y2="74" stroke="#111827" stroke-width="3.5"/>`;
+          }
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <polygon points="50,10 92,84 8,84" fill="#facc15" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/>
+            ${inner}
+          </svg>`;
+        }
+        if (s.startsWith("blue-")) {
+          let arrow = `<path d="M30 50 H66 M54 38 L68 50 L54 62" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+          if (s === "blue-roundabout") {
+            arrow = `<circle cx="50" cy="50" r="18" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="78 24"/><polygon points="66,34 74,46 60,46" fill="#ffffff"/>`;
+          } else if (s === "blue-uturn") {
+            arrow = `<path d="M34 68 V42 A16 16 0 0 1 66 42 V54" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><polygon points="58,50 74,50 66,64" fill="#ffffff"/>`;
+          } else if (s === "blue-ped") {
+            arrow = `<circle cx="50" cy="30" r="6" fill="#ffffff"/><path d="M50 37 V56 L38 72 M50 56 L62 72 M36 43 H64" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+          } else if (s === "blue-turn") {
+            arrow = `<path d="M32 66 V44 H64 M54 34 L66 44 L54 54" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          }
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <circle cx="50" cy="50" r="42" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="4"/>
+            ${arrow}
+          </svg>`;
+        }
+        if (s.startsWith("guide-")) {
+          let body = `<text x="50" y="58" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900" font-family="Tahoma, Arial">${s === "guide-park" ? "P" : s === "guide-disabled" ? "♿" : "⇄"}</text>`;
+          if (s === "guide-ped") {
+            body = `<circle cx="50" cy="31" r="6" fill="#ffffff"/><path d="M50 38 V56 L39 72 M50 56 L61 72 M37 44 H63" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+          }
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <rect x="12" y="12" width="76" height="76" rx="12" fill="#0f766e" stroke="#115e59" stroke-width="4"/>
+            <rect x="18" y="18" width="64" height="64" rx="8" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            ${body}
+          </svg>`;
+        }
+        if (s === "no-entry-bar") {
+          return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+            <circle cx="50" cy="50" r="42" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+            <rect x="20" y="42" width="60" height="16" rx="4" fill="#ffffff"/>
+          </svg>`;
+        }
+        let centerContent = `<line x1="24" y1="50" x2="76" y2="50" stroke="#111827" stroke-width="8"/>`;
+        if (s === "circle-speed") {
+          centerContent = `<text x="50" y="60" text-anchor="middle" fill="#111827" font-size="32" font-weight="900" font-family="Arial, sans-serif">60</text>`;
+        } else if (s === "circle-uturn") {
+          centerContent = `<path d="M36 66 V44 A14 14 0 0 1 64 44 V54" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/><line x1="26" y1="72" x2="74" y2="28" stroke="#dc2626" stroke-width="6"/>`;
+        } else if (s === "circle-no-left") {
+          centerContent = `<path d="M62 66 V44 H36" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/><line x1="26" y1="72" x2="74" y2="28" stroke="#dc2626" stroke-width="6"/>`;
+        } else if (s === "circle-no-right") {
+          centerContent = `<path d="M38 66 V44 H64" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/><line x1="26" y1="72" x2="74" y2="28" stroke="#dc2626" stroke-width="6"/>`;
+        } else if (s === "circle-cross") {
+          centerContent = `<line x1="28" y1="28" x2="72" y2="72" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/><line x1="72" y1="28" x2="28" y2="72" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>`;
+        } else if (s === "circle-slash" || s === "slash-gray") {
+          centerContent = `<line x1="28" y1="72" x2="72" y2="28" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>`;
+        } else if (s === "circle-horn") {
+          centerContent = `<polygon points="32,44 44,44 56,34 56,66 44,56 32,56" fill="#111827"/><line x1="26" y1="72" x2="74" y2="28" stroke="#dc2626" stroke-width="6"/>`;
+        } else if (s === "circle-dual" || s === "circle-no-overtake") {
+          centerContent = `<text x="50" y="57" text-anchor="middle" fill="#111827" font-size="16" font-weight="900" font-family="Tahoma, Arial">${sign.code.slice(0, 7)}</text>`;
+        }
+        return `<svg viewBox="0 0 100 100" role="img" aria-label="${sign.name}">
+          <circle cx="50" cy="50" r="42" fill="#ffffff" stroke="#dc2626" stroke-width="8"/>
+          ${centerContent}
+        </svg>`;
+      }
+
+      function buildQuestionsBank() {
+        const templates = {
+          signs: [
+            { signIdx: 0, q: "عند الاقتراب من شاخصة (قف) وكان الطريق خالياً تماماً من المركبات والمشاة، ما التصرف الصحيح؟", opts: ["الوقوف التام أولاً ثم التحرك بحذر", "المرور بسرعة منخفضة دون توقف", "إطلاق الزامور والعبور مباشرة", "الانتقال إلى المسرب المعاكس"], ans: 0, exp: "شاخصة قف توجب الوقوف التام في كل الأحوال قبل متابعة السير بأمان." },
+            { signIdx: 1, q: "ماذا تعني شاخصة (أعطِ الأولوية) عند تقاطع الطرق؟", opts: ["التوقف الإجباري حتى لو لم يأتِ أحد", "تخفيف السرعة والوقوف فقط إذا وجدت مركبات لها الأولوية", "الاستمرار بالسرعة نفسها لأن الأولوية لليمين", "تجاوز المركبات الواقفة على اليمين"], ans: 1, exp: "توجب تهدئة السرعة وإعطاء الأولوية للمركبات القادمة في الطريق المتقاطع." },
+            { signIdx: 8, q: "إذا شاهدت شاخصة (ممنوع الدوران)، فماذا يُحظر عليك القيام به؟", opts: ["الالتفاف للخلف بزاوية ١٨٠ درجة", "الانعطاف إلى اليمين", "السير في مسار مستقيم", "تخفيف السرعة"], ans: 0, exp: "شاخصة ممنوع الدوران تمنع الالتفاف للخلف (U-Turn) في ذلك الموقع." },
+            { signIdx: 15, q: "ما الفرق الأساسي بين شاخصة (ممنوع الوقوف والتوقف) وشاخصة (ممنوع الوقوف)؟", opts: ["لا يوجد أي فرق بينهما", "ممنوع الوقوف والتوقف تمنع حتى إنزال راكب لفترة قصيرة", "ممنوع الوقوف تمنع مرور المشاة فقط", "ممنوع الوقوف والتوقف خاصة بالليل فقط"], ans: 1, exp: "علامة الوقوف والتوقف الممنوع تمنع الوقوف والانتظار كلياً حتى لإنزال أو تحميل راكب." },
+            { signIdx: 14, q: "تشير شاخصة (السرعة القصوى) إلى رقم ٦٠؛ ماذا يعني ذلك؟", opts: ["السرعة الدنيا المسموحة هي ٦٠ كم/س", "السرعة القصوى المسموحة لا تتجاوز ٦٠ كم/س", "يجب القيادة بسرعة ٦٠ كم/س طوال الطريق", "السرعة تزيد ٦٠ كم/س عند التجاوز"], ans: 1, exp: "شاخصة السرعة القصوى تحدد الحد الأعلى المسموح ولا يجوز تجاوزه." },
+            { signIdx: 28, q: "عند مشاهدة شاخصة (أمامك دوار)، ما الإجراء الواجب اتخاذه؟", opts: ["التسارع لدخول الدوار قبل الآخرين", "تخفيف السرعة والاستعداد لإعطاء الأولوية لمن هم داخل الدوار", "الالتفاف عكس عقارب الساعة", "الوقوف داخل الدوار"], ans: 1, exp: "يُخفف السائق سرعته عند الاقتراب من الدوار ويعطي الأولوية للمركبات الموجودة داخله." },
+            { signIdx: 29, q: "ما التصرف السليم عند رؤية شاخصة (منحدر شديد)؟", opts: ["وضع ناقل الحركة على الحياد (N) لتوفير الوقود", "استخدام غيار عكسي مناسب وتجنب الضغط المستمر على المكابح", "زيادة السرعة للخروج سريعاً من المنحدر", "إطفاء المحرك أثناء النزول"], ans: 1, exp: "استخدام غيار مناسب يساعد في كبح المركبة بالمحرك ويمنع سخونة المكابح وفقدان كفاءتها." },
+            { signIdx: 33, q: "ماذا تعني شاخصة (أعمال على الطريق) ذات الطابع التحذيري؟", opts: ["الطريق مغلق بالكامل للأبد", "وجود أشغال أو صيانة تتطلب الحذر وخفض السرعة والالتزام بالمسارب", "السماح بالوقوف بجانب العمال", "إلغاء قواعد الأولوية"], ans: 1, exp: "تنبه السائق بوجود أعمال أو معدات أو تغييرات في مسار الطريق تتطلب الحذر." },
+            { signIdx: 2, q: "إذا كنت تسير في طريق تحمل شاخصة (طريق ذو أولوية)، فماذا تفعل؟", opts: ["تتمتع بالأولوية على الطرق المتقاطعة وتبقى منتبهاً", "تتوقف عند كل مدخل فرعي", "تفسح المجال للمركبات الخارجة من المواقف", "تتجاوز من اليمين"], ans: 0, exp: "تمنحك الشاخصة أفضلية المرور على الطرق المتقاطعة مع الحفاظ على اليقظة." },
+            { signIdx: 38, q: "ما حكم الوقوف في مكان يحمل شاخصة (موقف لذوي الاحتياجات الخاصة)؟", opts: ["مسموح لأي سائق لمدة ٥ دقائق", "مسموح فقط للمركبات المصرح لها والمخصصة لذوي الاحتياجات الخاصة", "مسموح أيام الجمعة فقط", "مسموح إذا كانت المركبة تحمل إشارة خطر"], ans: 1, exp: "هذا الموقف مخصص حصراً للمركبات المصرح لها بذلك." }
+          ],
+          priority: [
+            { signIdx: 3, q: "عند تقاطع غير منظم بإشارات ضوئية، لمن تكون الأولوية غالباً وفق القواعد العامة؟", opts: ["للمركبة القادمة من اليسار", "للمركبة القادمة من اليمين عند تساوي الحقوق", "للمركبة الأسرع دائماً", "للمركبة المتجهة للخلف"], ans: 1, exp: "في التقاطعات المتكافئة غير المنظمة، تُعطى الأولوية للقادم من اليمين مع الحذر." },
+            { signIdx: 5, q: "عند دخول ممر ضيق يحمل شاخصة (الأولوية للقادمين من الجهة المقابلة)، ما الواجب عليك؟", opts: ["الانتظار والسماح للقادم من الاتجاه المقابل بالمرور أولاً", "المرور فوراً إذا كنت أقرب", "إضاءة العالي لإجبار القادم على التوقف", "الرجوع للخلف مسافة طويلة"], ans: 0, exp: "تُلزمك الشاخصة بإفساح المجال للمركبات القادمة من الجهة المقابلة." },
+            { signIdx: 0, q: "إذا سمعت صوت صفارة الإنذار وشاهدت أضواء مركبة طوارئ (إسعاف أو دفاع مدني)، فما التصرف الصحيح؟", opts: ["التسارع أمامها للوصول قبلاً", "التحرك نحو اليمين بأمان وإفساح الطريق لها والوقوف إذا لزم الأمر", "التوقف المفاجئ وسط المسرب الأيسر", "تجاهلها إذا لم تكن في نفس المسرب"], ans: 1, exp: "يجب إفساح الطريق لمركبات الطوارئ فوراً وبأمان دون عرقلة حركتها." },
+            { signIdx: 28, q: "أثناء السير داخل دوار، أين يكون المسرب المناسب للخروج نحو اليمين؟", opts: ["من المسرب الداخلي مباشرة عبر المسارب الأخرى", "من المسرب الخارجي (الأيمن) بعد إعطاء الإشارة المناسبة", "من أي مكان دون إشارة", "الرجوع للخلف إذا فاتك المخرج"], ans: 1, exp: "الانتقال إلى المسرب الأيمن مسبقاً وإعطاء الإشارة يضمن خروجاً آمناً من الدوار." },
+            { signIdx: 1, q: "عند الانعطاف إلى اليسار في تقاطع، لمن تُعطى الأولوية؟", opts: ["للمركبات القادمة بالاتجاه المقابل والمستمرة للسير أو المنعطِفة يميناً", "للمركبة المنعطِفة يساراً دائماً", "للمركبات المتوقفة خلفك", "لا أحد يملك الأولوية"], ans: 0, exp: "المركبة المنعطِفة يساراً تعبر مسار السير المقابل، لذا تعطي الأولوية للقادمين من الاتجاه المقابل." },
+            { signIdx: 34, q: "إذا كان هناك مشاة يعبرون ممر المشاة أو يستعدون للعبور، فما واجب السائق؟", opts: ["تخفيف السرعة والوقوف لإعطاء المشاة حق العبور الآمن", "الاستمرار بالسرعة إذا لم يلمسوا الطريق", "إطلاق الزامور لحثهم على الركض", "التجاوز من حولهم بسرعة"], ans: 0, exp: "للمشاة الأولوية على ممرات المشاة ويجب تأمين عبورهم بالكامل." },
+            { signIdx: 19, q: "عند الخروج من طريق فرعي أو ساحة جانبية إلى طريق رئيسي، لمن تكون الأولوية؟", opts: ["للمركبات السائرة في الطريق الرئيسي", "للمركبة الخارجة من الطريق الفرعي", "للمركبة الأكبر حجماً فقط", "تُحدد بالقرعة"], ans: 0, exp: "تكون الأولوية للمركبات السائرة على الطريق الرئيسي." },
+            { signIdx: 26, q: "عند تقاطع متكافئ الحقوق ووصلت مركبتان في الوقت نفسه تقريباً، كيف يُدار الموقف؟", opts: ["تُعطى الأولوية للمركبة القادمة من اليمين مع التواصل البصري والحذر", "تُعطى الأولوية للمركبة القادمة من اليسار", "تندفع كلتاهما معاً", "تقف المركبة الأمامية فقط"], ans: 0, exp: "قاعدة الأولوية لليمين والحذر المتبادل تمنع التصادم في التقاطعات المتساوية." },
+            { signIdx: 4, q: "عند وجود شاخصة (أفضلية المرور لك) في ممر ضيق، ماذا يعني ذلك؟", opts: ["يمكنك المرور أولاً مع التأكد من خلو الممر وأمان الطريق", "يجب أن تتوقف وتنتظر ساعة كاملة", "يُمنع دخول أي مركبة أخرى للمنطقة", "السرعة القصوى ١٢٠ كم/س"], ans: 0, exp: "تمنحك الأفضلية في الممر الضيق مع البقاء حذراً ومراقباً للطريق." },
+            { signIdx: 2, q: "ماذا تفعل إذا اقتربت من تقاطع وأشار شرطي المرور بيده للوقوف بينما الإشارة الضوئية خضراء؟", opts: ["تتبع إشارة الشرطي لأن إشارة الشرطي مقدمة على الإشارة الضوئية", "تتبع الإشارة الضوئية الخضراء وتجاهل الشرطي", "تستمر بالسرعة نفسها", "تغلق الأضواء"], ans: 0, exp: "توجيهات رجل المرور المنظم للسير تتقدم على الإشارات الضوئية والشواخص." }
+          ],
+          rules: [
+            { signIdx: 35, q: "ما الهدف الأساسي من تخصيص رخص القيادة حسب الفئات في نظام الترخيص؟", opts: ["ملاءمة قدرة السائق وتدريبه مع نوع وحجم المركبة وطبيعة استخدامها", "زيادة عدد الوثائق فقط", "تحديد لون المركبة", "إلغاء الفحص العملي"], ans: 0, exp: "تُصنف الفئات لضمان تأهيل السائق وتدريبه بما يتناسب مع فئة المركبة المقررة." },
+            { signIdx: 12, q: "قبل الشروع في تجاوز مركبة أمامك، ما أول خطوة أساسية؟", opts: ["التأكد من وضوح الرؤية وخلو المسرب المقابل لمسافة كافية وإعطاء الإشارة", "الالتصاق بمؤخرة المركبة الأمامية جداً", "الضغط على المكابح فجأة", "إطفاء الغماز"], ans: 0, exp: "يتطلب التجاوز الآمن رؤية واضحة، خلو المسرب المقابل، إشارة واضحة، وسرعة كافية دون تجاوز الحد." },
+            { signIdx: 11, q: "متى يُمنع التجاوز منعاً باتاً؟", opts: ["عند المنعطفات الحادة، قمم المرتفعات، ممرات المشاة، أو عند وجود خط متصل", "على الطرق المستقيمة الواسعة ذات الرؤية الواضحة", "عند وجود مسربين في الاتجاه نفسه مع خلو الطريق", "بعد مشاهدة شاخصة نهاية منع التجاوز"], ans: 0, exp: "يُمنع التجاوز في النقاط العمياء وممرات المشاة وعند الخطوط المتصلة حفاظاً على الأرواح." },
+            { signIdx: 20, q: "عند تغيير المسرب أو الانعطاف، متى يجب تشغيل الغماز (إشارة الانعطاف)؟", opts: ["قبل بدء المناورة بوقت كافٍ لتنبيه السائقين الآخرين", "بعد الانتهاء من الانعطاف", "فقط أثناء الليل", "لا حاجة له في الطرق الداخلية"], ans: 0, exp: "تشغيل الإشارة مبكراً يمنح الآخرين وقتاً كافياً لفهم حركتك والاستعداد." },
+            { signIdx: 10, q: "إذا فاتك مخرجك على طريق سريع أو أوتوستراد، فما التصرف الصحيح؟", opts: ["المتابعة إلى المخرج التالي الآمن والعودة من هناك", "الوقوف والرجوع للخلف على كتف الطريق", "الالتفاف عبر الجزيرة الوسطية", "التوقف في المسرب الأيسر"], ans: 0, exp: "الرجوع للخلف أو الوقوف المفاجئ على الطرق السريعة يعرضك ويعرض الآخرين لخطر شديد." },
+            { signIdx: 24, q: "ما وظيفة المسرب الأيسر على الطرق متعددة المسارب غالباً؟", opts: ["للتجاوز أو السير بالسرعة الأعلى ضمن الحدود المسموحة والعودة لليمين بعد التجاوز", "للوقوف المؤقت وإنزال الركاب", "لمرور المركبات البطيئة جداً فقط", "للرجوع للخلف"], ans: 0, exp: "يُستخدم المسرب الأيسر للتجاوز أو الحركة الأسرع ضمن النظام مع إفساحه عند عدم الحاجة." },
+            { signIdx: 17, q: "متى يُسمح باستعمال المنبه الصوتي (الزامور)؟", opts: ["لتنبيه مستخدمي الطريق عند وجود خطر يستدعي التنبيه فقط", "لتحية الأصدقاء أو التعجل في الإشارات", "بشكل متواصل في الازدحام", "قرب المستشفيات دون مبرر"], ans: 0, exp: "يُستخدم الزامور كوسيلة أمان لتفادي الخطر وليس لإزعاج الآخرين أو التسرع." },
+            { signIdx: 35, q: "ما أهمية ربط حزام الأمان لجميع الركاب قبل التحرك؟", opts: ["يقلل من خطورة الإصابات الخطيرة عند التوقف المفاجئ أو التصادم", "يُستخدم فقط عند السفر خارج المدينة", "يمنع عمل المكابح", "ضروري للسائق فقط"], ans: 0, exp: "حزام الأمان عنصر أساسي لحماية السائق والركاب في مختلف السرعات." },
+            { signIdx: 11, q: "إذا أراد سائق خلفك تجاوزك، فما التصرف السليم؟", opts: ["الالتزام بمسربك وعدم زيادة السرعة أو إعاقة التجاوز", "الضغط على المكابح فجأة أمامه", "الانحراف نحو يساره لمنعه", "إطفاء جميع الأضواء"], ans: 0, exp: "تسهيل التجاوز الآمن وعدم عرقلته يحد من الحوادث الجانبية والمواجهات." },
+            { signIdx: 15, q: "أين يُمنع الوقوف والتوقف بالقرب من التقاطعات وممرات المشاة؟", opts: ["ضمن المسافات المحظورة القريبة من التقاطعات وممرات المشاة التي تحجب الرؤية", "في أي مكان حتى لو حجب الرؤية", "فوق الرصيف المخصص للمشاة", "داخل المسرب الرئيسي"], ans: 0, exp: "الوقوف القريب جداً من التقاطعات أو الممرات يحجب الرؤية عن السائقين والمشاة." }
+          ],
+          speed: [
+            { signIdx: 14, q: "ما الذي يؤثر مباشرة في زيادة مسافة التوقف الكلية للمركبة؟", opts: ["زيادة السرعة، سوء حالة الطريق، وضعف المكابح أو الإطارات", "تشغيل مكيف الهواء فقط", "ضبط مرآة الرؤية الخلفية", "خفض صوت المذياع"], ans: 0, exp: "مسافة التوقف تشمل مسافة رد الفعل ومسافة الفرملة، وتزداد بشكل كبير مع ارتفاع السرعة." },
+            { signIdx: 30, q: "كيف تُقدّر مسافة الأمان (المسافة الفاصلة) خلف المركبة الأمامية في الظروف العادية؟", opts: ["ترك مسافة كافية تتيح الوقوف بأمان إذا توقفت المركبة الأمامية فجأة", "القيادة على بُعد متر واحد فقط", "الاعتماد على مكابح السيارة الأمامية", "تغيير المسرب باستمرار"], ans: 0, exp: "ترك مسافة أمان كافية يمنحك وقتاً كافياً لرد الفعل والفرملة الآمنة." },
+            { signIdx: 30, q: "عندما يصبح الطريق مبللاً أو زلقاً، كيف يجب تعديل مسافة الأمان؟", opts: ["مضاعفة وزيادة مسافة الأمان لأن مسافة الفرملة تطول", "تقليل مسافة الأمان للاقتراب أكثر", "الإبقاء على المسافة نفسها دون تغيير", "التوقف في منتصف المسرب"], ans: 0, exp: "انخفاض الاحتكاك على الطرق الزلقة يزيد مسافة التوقف، لذا يجب زيادة مسافة الأمان." },
+            { signIdx: 32, q: "عند المرور قرب مدرسة أو منطقة سكنية مزدحمة بالمشاة، كيف تكون السرعة؟", opts: ["منخفضة وحذرة بما يسمح بالوقوف الفوري عند الحاجة", "عند الحد الأقصى المسموح على الطرق السريعة", "متزايدة لتجاوز المنطقة بسرعة", "ثابتة دون مراقبة الجانبين"], ans: 0, exp: "وجود المشاة والأطفال يتطلب سرعة منخفضة ويقظة عالية." },
+            { signIdx: 28, q: "ما خطر الدخول السريع إلى منعطف أو دوار؟", opts: ["فقدان التماسك أو الانحراف نحو المسار الآخر أو الانقلاب", "تحسن ثبات الإطارات", "قصر مسافة الفرملة", "زيادة وضوح الرؤية"], ans: 0, exp: "تخفيف السرعة قبل المنعطف يحافظ على تماسك الإطارات ومسار المركبة." },
+            { signIdx: 29, q: "لماذا تزداد خطورة السرعة العالية على المنحدرات الطويلة؟", opts: ["لأن الجاذبية تزيد التسارع وتطول مسافة التوقف وتُجهد المكابح", "لأن الهواء يصبح أكثر كثافة", "لأن الإطارات تصغر حجماً", "لأن الإشارات تتغير تلقائياً"], ans: 0, exp: "على المنحدرات تزداد الطاقة الحركية ويحتاج السائق لضبط السرعة مبكراً." },
+            { signIdx: 14, q: "ماذا تعني عبارة (السرعة المناسبة لظروف الطريق)؟", opts: ["أن تكون السرعة متوافقة مع الطقس، الرؤية، كثافة السير، وحالة الطريق حتى لو كانت أقل من الحد الأقصى", "أن تسير دائماً بأقصى سرعة مكتوبة على الشاخصة", "القيادة بأبطأ سرعة ممكنة في كل الأوقات", "تجاهل الشواخص عند خلو الطريق"], ans: 0, exp: "الحد الأقصى للسرعة ليس التزاماً بالوصول إليه إذا كانت الظروف تتطلب سرعة أقل." },
+            { signIdx: 1, q: "عند الاقتراب من إشارة ضوئية أو شاخصة (أعطِ الأولوية) وتلمح أن الضوء قد يتغير، ما التصرف الصحيح؟", opts: ["الاستعداد للتهدئة والوقوف بأمان بدلاً من المجازفة بزيادة السرعة", "التسارع لعبور التقاطع قبل أن يتحول للأحمر", "الوقوف المفاجئ داخل التقاطع", "الالتفاف للخلف"], ans: 0, exp: "التهدئة والاستعداد للوقوف يجنّبان السائق مخالفة قطع الإشارة أو حوادث التقاطع." },
+            { signIdx: 31, q: "عند عبور مطب صناعي، ما الأثر المتوقع إذا لم تُخفّف السرعة؟", opts: ["صدمة قوية على نظام التعليق والركاب واحتمال فقدان السيطرة الجزئي", "عدم تأثر المركبة نهائياً", "زيادة ثبات التوجيه", "انخفاض استهلاك الوقود"], ans: 0, exp: "تخفيف السرعة قبل المطب يحمي نظام التعليق والهيكل والركاب." },
+            { signIdx: 12, q: "لماذا يُعد تقدير سرعة المركبات القادمة في الاتجاه المعاكس مهماً قبل التجاوز؟", opts: ["لتقدير الوقت والمسافة المتاحة لإتمام التجاوز والعودة للمسرب بأمان", "لمعرفة لون تلك المركبات", "لتحديد اتجاه الرياح", "لتشغيل ماسحات الزجاج"], ans: 0, exp: "السرعة العالية للمركبة المقابلة تقلل الزمن المتاح لإتمام التجاوز بأمان." }
+          ],
+          markings: [
+            { signIdx: 11, q: "ماذا يعني وجود خط متصل (مستمر) وسط الطريق يفصل بين اتجاهي السير؟", opts: ["يُمنع اجتيازه أو التجاوز فوقه في الظروف العادية", "يُسمح بالتجاوز في أي وقت", "يدل على وجود موقف سيارات", "يعني أن الطريق باتجاه واحد فقط"], ans: 0, exp: "الخط المستمر الفاصل يمنع عبور المركبات فوقه للتجاوز أو الانعطاف العشوائي." },
+            { signIdx: 12, q: "متى يُسمح بتجاوز الخط المتقطع الوسطي غالباً؟", opts: ["عندما يكون الطريق آمناً وخالياً والرؤية واضحة ولا يوجد منع آخر", "في كل الأحوال حتى مع قدوم مركبة مقابلة", "فوق ممر المشاة مباشرة", "داخل النفق المظلم"], ans: 0, exp: "الخط المتقطع يسمح بتغيير المسرب أو التجاوز فقط عندما تكون الحالة المرورية والرؤية آمنتين." },
+            { signIdx: 0, q: "أين يجب أن تقف المركبة عند الإشارة الضوئية الحمراء أو خط الوقوف؟", opts: ["قبل خط الوقوف المرسوم على الأرض أو قبل التقاطع بوضوح", "داخل منتصف التقاطع", "فوق ممر المشاة", "في المسرب المقابل"], ans: 0, exp: "الوقوف الصحيح يكون قبل خط الوقوف وممر المشاة حتى لا تُعاق حركة المشاة أو السير المتقاطع." },
+            { signIdx: 25, q: "ماذا تعني الإشارة الضوئية الصفراء الثابتة؟", opts: ["تنبيه بقرب تحول الإشارة إلى الأحمر؛ يجب التهيؤ للوقوف بأمان ما لم يكن الوقوف خطراً", "السماح بالمرور السريع جداً", "أن الإشارة معطلة تماماً", "الأولوية للمنعطفين يساراً فقط"], ans: 0, exp: "الضوء الأصفر الثابت يحذر من قرب الإشارة الحمراء ويوجب الاستعداد للوقوف الآمن." },
+            { signIdx: 34, q: "ما وظيفة الخطوط البيضاء المتوازية المرسومة على سطح الطريق (ممر المشاة)؟", opts: ["تحديد ممر عبور المشاة وتنبيه السائقين لضرورة إعطائهم الأولوية", "تحديد مواقف للدراجات النارية فقط", "تقسيم المسارب السريعة", "تحديد مكان غسل المركبات"], ans: 0, exp: "ممر المشاة يحدد مكان عبور المشاة ويوجب الحذر وإعطاء الأولوية لهم." },
+            { signIdx: 2, q: "إذا كانت الإشارة الضوئية متعطلة تماماً ولا يوجد شرطي مرور، كيف تتصرف عند التقاطع؟", opts: ["تتعامل مع التقاطع بحذر شديد وتطبق قواعد الأولوية والتقاطعات", "تمر بأقصى سرعة", "تقف وتغلق المحرك لساعة", "تتجاوز من اليمين"], ans: 0, exp: "عند تعطل الإشارة الضوئية يُعامل التقاطع بحذر وتُطبق قواعد الأولوية المتعارف عليها." },
+            { signIdx: 18, q: "ماذا تعني الأسهم المرسومة على أرضية المسرب عند الاقتراب من تقاطع؟", opts: ["توضح الاتجاهات المسموحة من ذلك المسرب (أمام، يمين، يسار)", "تدل على عمق الأسفلت", "تشير إلى اتجاه الرياح", "تسمح بالوقوف الطويل"], ans: 0, exp: "الأسهم الأرضية ترشد السائق لاختيار المسرب الصحيح للاتجاه المطلوب قبل التقاطع." },
+            { signIdx: 15, q: "ماذا يعني وجود خط أصفر متصل بمحاذاة حافة الرصيف غالباً؟", opts: ["تقييد أو منع الوقوف/التوقف في ذلك الجزء من الرصيف", "السماح بالوقوف ليلاً فقط", "تخصيص المسرب للحافلات السريعة فقط", "بداية طريق ترابي"], ans: 0, exp: "الخطوط الجانبية على حافة الرصيف تُستخدم لتنظيم أو منع الوقوف والتوقف." },
+            { signIdx: 2, q: "ما التصرف الصحيح إذا أشار شرطي المرور بيده مفتوحة في وجهك؟", opts: ["التوقف فوراً وبشكل آمن حتى يشير بالمرور", "الاستمرار في السير", "الانعطاف دون إشارة", "إطلاق الزامور"], ans: 0, exp: "راحة اليد المرفوعة من رجل المرور تعني التوقف." },
+            { signIdx: 20, q: "عند وجود جزيرة وسطية أو جزر قنوات مرورية مخططة على الطريق، ما القاعدة الصحيحة؟", opts: ["الالتزام بالمسار المخصص وعدم القيادة فوق الجزر المرورية", "العبور فوقها لتقصير المسافة", "الوقوف عليها", "التجاوز من فوقها"], ans: 0, exp: "الجزر المرورية تفصل المسارات وتمنع التداخل العشوائي، ويجب احترام مساراتها." }
+          ],
+          mechanics: [
+            { signIdx: 30, q: "لماذا يُعد فحص ضغط الهواء ونقشة الإطارات بانتظام أمراً مهماً للسلامة؟", opts: ["لضمان تماسك جيد على الطريق وتقليل خطر الانزلاق أو انفجار الإطار", "لتغيير لون المركبة", "لزيادة وزن المركبة", "لتعطيل نظام التوجيه"], ans: 0, exp: "الإطارات السليمة ذات الضغط والنقشة المناسبين تحافظ على الثبات والفرملة الآمنة." },
+            { signIdx: 29, q: "ما دلالة سماع صوت احتكاك حاد أو شعور باهتزاز في دواسة المكبح عند الفرملة؟", opts: ["احتمال تآكل تيل/بطانات المكابح أو وجود خلل يستدعي فحصاً فنياً فوراً", "أن المكابح تعمل بكفاءة مثالية", "أن خزان الوقود ممتلئ", "أن الإشارات الضوئية تعمل"], ans: 0, exp: "الأصوات غير الطبيعية أو الاهتزاز في المكابح مؤشر على ضرورة فحص نظام الفرامل فوراً." },
+            { signIdx: 25, q: "متى يجب فحص مستوى زيت المحرك وسائل التبريد؟", opts: ["بشكل دوري منتظم والمحرك بارد وعلى أرض مستوية وفق تعليمات المركبة", "أثناء القيادة السريعة فقط", "مرة واحدة كل خمس سنوات", "والمركبة مائلة بشدة"], ans: 0, exp: "فحص الزيت وسائل التبريد بانتظام يحمي المحرك من التآكل أو ارتفاع الحرارة." },
+            { signIdx: 25, q: "ماذا يعني إضاءة لمبة تحذير حرارة المحرك في لوحة العدادات أثناء القيادة؟", opts: ["ارتفاع درجة حرارة المحرك وضرورة التوقف الآمن وفحص السبب دون فتح غطاء الردياتير وهو ساخن", "أن المحرك وصل إلى درجة الحرارة المثالية للسباق", "أن ماسحات الزجاج بحاجة لماء", "أن حزام الأمان غير مربوط"], ans: 0, exp: "ارتفاع حرارة المحرك خطر يتطلب التوقف الآمن وتبريد النظام بحذر لتجنب تلف المحرك أو الحروق." },
+            { signIdx: 25, q: "ما أهمية ضبط مرايا الرؤية (الوسطى والجانبيتين) قبل الانطلاق؟", opts: ["تقليل النقاط العمياء ومراقبة حركة السير من الخلف والجوانب بوضوح", "تزيين مقصورة القيادة", "زيادة سرعة المركبة", "تقليل استهلاك الوقود"], ans: 0, exp: "الضبط الصحيح للمرايا يوسع مجال الرؤية ويساعد في رصد المركبات في المسارب المجاورة." },
+            { signIdx: 30, q: "ما المقصود بـ (النقطة العمياء) حول المركبة؟", opts: ["المناطق المحيطة بالمركبة التي لا تظهر في المرايا ولا يراها السائق مباشرة دون التفات حذر", "المنطقة الواقعة أمام الزجاج الأمامي مباشرة", "صندوق الأمتعة الخلفي", "مقعد السائق"], ans: 0, exp: "النقاط العمياء قد تخفي مركبات أو دراجات، لذا يجب الالتفات السريع الحذر قبل تغيير المسرب." },
+            { signIdx: 25, q: "إذا انحرفت المركبة نحو جهة واحدة عند الفرملة على طريق مستوٍ، فماذا قد يشير ذلك؟", opts: ["عدم توازن في المكابح أو اختلاف ضغط الإطارات أو خلل في ميزان العجلات", "سلامة النظام بالكامل", "امتلاء خزان الوقود", "عمل المكيف بكفاءة"], ans: 0, exp: "انحراف المركبة عند الكبح يتطلب فحص الإطارات والمكابح ونظام التوجيه." },
+            { signIdx: 25, q: "ما فائدة عمل جميع أضواء المركبة (الأمامية، الخلفية، المكابح، والغمازات) بشكل سليم؟", opts: ["الرؤية الليلية والنهارية وتوضيح نوايا السائق للآخرين بوضوح", "تقليل وزن الهيكل فقط", "زيادة سعة الخزان", "عدم الحاجة لاستخدام الغماز"], ans: 0, exp: "الأضواء السليمة أساسية للرؤية والتواصل البصري بين مستخدمي الطريق." },
+            { signIdx: 30, q: "ماذا تفعل إذا شعرت بثقل غير معتاد أو اهتزاز شديد في عجلة القيادة؟", opts: ["تخفف السرعة تدريجياً وتتوقف في مكان آمن لفحص الإطارات ونظام التوجيه", "تزيد السرعة لتجاوز الاهتزاز", "تستمر دون اهتمام", "تطفئ الأنوار"], ans: 0, exp: "التعامل الهادئ والتوقف الآمن لفحص العجلات والتوجيه يحمي من فقدان السيطرة." },
+            { signIdx: 25, q: "لماذا يُعد سائل غسل الزجاج وماسحات الزجاج مهمين؟", opts: ["لإزالة الأتربة والرذاذ والحفاظ على وضوح الرؤية عبر الزجاج الأمامي", "لتبريد المحرك", "لزيادة ضغط الإطارات", "لتشغيل نظام الفرامل"], ans: 0, exp: "وضوح الرؤية عبر الزجاج الأمامي شرط أساسي للقيادة الآمنة." }
+          ],
+          safety: [
+            { signIdx: 30, q: "عند القيادة في الضباب الكثيف، أي إضاءة أمامية يُنصح باستخدامها لتجنب انعكاس الضوء؟", opts: ["الضوء المنخفض (أو أضواء الضباب إن وُجدت) وتجنب الضوء العالي الذي ينعكس على الضباب", "الضوء العالي دائماً", "إطفاء جميع الأضواء", "تشغيل أضواء الانتظار الرباعية أثناء السير المستمر"], ans: 0, exp: "الضوء العالي في الضباب ينعكس نحو عيني السائق ويقلل الرؤية، بينما يساعد الضوء المنخفض وأضواء الضباب." },
+            { signIdx: 30, q: "ما أخطر فترة على الطريق عند بداية تساقط المطر بعد فترة جفاف؟", opts: ["الدقائق الأولى حيث يختلط الغبار والزيوت بالماء فتصبح الطريق شديدة الانزلاق", "بعد توقف المطر بساعات", "في منتصف النهار المشمس", "على الطرق المفروشة بالحصى فقط"], ans: 0, exp: "بداية المطر تجعل سطح الطريق زلقاً للغاية، فيجب تهدئة السرعة وزيادة مسافة الأمان." },
+            { signIdx: 23, q: "كيف تتصرف القيادة الدفاعية تجاه أخطاء السائقين الآخرين المحتملة؟", opts: ["توقع الأخطاء المحتملة والبقاء متيقظاً ومسافة آمنة لتفادي الخطر", "الرد بالمثل أو التحدي على الطريق", "الاعتماد على أن الآخرين لن يخطئوا أبداً", "القيادة بتوتر وعصبية"], ans: 0, exp: "القيادة الدفاعية تقوم على التوقع، الرؤية الجيدة، وترك هامش أمان كافٍ." },
+            { signIdx: 32, q: "لماذا يجب توخي حذر مضاعف قرب المدارس والأحياء السكنية؟", opts: ["لأن الأطفال قد يندفعون فجأة خلف مركبة أو كرة دون انتباه لحركة السير", "لأن الطريق يكون أوسع دائماً", "لعدم وجود مركبات أخرى", "لأن السرعة غير محددة"], ans: 0, exp: "حركة الأطفال غير متوقعة غالباً، مما يتطلب سرعة منخفضة وانتباهاً مستمراً." },
+            { signIdx: 23, q: "ما تأثير التعب أو النعاس الشديد على السائق أثناء القيادة؟", opts: ["يُبطئ زمن رد الفعل ويضعف التركيز وقد يسبب غفوة خطيرة خلف المقود", "يزيد سرعة الاستجابة", "يحسّن تقدير المسافات", "يغني عن الراحة"], ans: 0, exp: "النعاس والتعب يضعفان الانتباه والقدرة على اتخاذ القرار السريع؛ يجب أخذ قسط من الراحة." },
+            { signIdx: 30, q: "عند القيادة ليلاً ومقابلة مركبة قادمة بأضواء عالية مبهرة، ما التصرف الصحيح؟", opts: ["تجنب النظر مباشرة إلى الأضواء المبهرة والاعتماد على حافة الطريق اليمنى والسرعة الآمنة", "تشغيل الضوء العالي بقوة للرد عليه", "إغلاق العينين لثوانٍ", "الوقوف المفاجئ وسط الطريق"], ans: 0, exp: "تجنب التحديق في الضوء المبهر والحفاظ على المسار والسرعة المناسبة يحمي من العمى الليلي المؤقت." },
+            { signIdx: 30, q: "ما التصرف السليم إذا بدأت مؤخرة المركبة بالانزلاق الجانبي البسيط على طريق زلق؟", opts: ["رفع القدم عن الوقود بهدوء وتوجيه المقود بلطف نحو اتجاه الانزلاق دون فرملة عنيفة", "الضغط بقوة على المكبح وإدارة المقود بعنف", "الضغط الكامل على دواسة الوقود", "إطفاء المحرك"], ans: 0, exp: "تجنب الفرملة المفاجئة وتوجيه المقود بسلاسة يساعد في استعادة التوازن." },
+            { signIdx: 23, q: "لماذا يُمنع الانشغال بالهاتف المحمول أثناء القيادة؟", opts: ["لأنه يشتت الانتباه البصري والذهني واليدوي ويزيد احتمال وقوع الحوادث", "لأنه يبطئ صوت المحرك", "لأنه يغير اتجاه المقود", "لأنه يقلل سعة الخزان"], ans: 0, exp: "استخدام الهاتف أثناء القيادة يطيل زمن الاستجابة ويفقد السائق التركيز على الطريق." },
+            { signIdx: 34, q: "عند الاقتراب من حافلة متوقفة لإنزال أو صعود الركاب، ماذا يجب أن تفعل؟", opts: ["تخفيف السرعة والانتباه الشديد لاحتمال عبور مشاة من أمامها أو خلفها", "التجاوز السريع جداً بجانبها", "إطلاق الزامور باستمرار", "الوقوف خلفها وإغلاق المحرك"], ans: 0, exp: "الركاب وخاصة الأطفال قد يعبرون فجأة قرب الحافلات المتوقفة." },
+            { signIdx: 23, q: "ما السلوك الأفضل عند الشعور بالغضب أو التوتر أثناء القيادة؟", opts: ["التنفس بهدوء، الالتزام بالهدوء، والابتعاد عن السلوك العدواني أو التسرع", "القيادة بسرعة عالية لتفريغ التوتر", "ملاحقة المركبات الأخرى", "تجاهل قواعد الأولوية"], ans: 0, exp: "الهدوء وضبط النفس أساس القيادة الآمنة والمسؤولة." }
+          ]
+        };
+
+        const bank = [];
+        let idCounter = 1;
+
+        for (const sec of SECTIONS) {
+          const baseList = templates[sec.id] || [];
+          for (let i = 0; i < 60; i++) {
+            const tpl = baseList[i % baseList.length];
+            const cycle = Math.floor(i / baseList.length);
+            const variantNote = cycle > 0 ? ` (نموذج ${cycle + 1})` : "";
+            const sign = SIGNS_CATALOG[tpl.signIdx % SIGNS_CATALOG.length];
+
+            bank.push({
+              id: idCounter++,
+              sectionId: sec.id,
+              sectionName: sec.name,
+              question: tpl.q + variantNote,
+              options: tpl.opts.slice(),
+              correctIndex: tpl.ans,
+              explanation: tpl.exp,
+              sign
+            });
+          }
+        }
+        return bank;
+      }
+
+      const ALL_QUESTIONS = buildQuestionsBank();
+      const QUESTION_BY_ID = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
+
+      class SoundFX {
+        constructor() {
+          this.enabled = true;
+          this.ctx = null;
+        }
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!this.ctx) {
+              this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        tone(freq, duration, type, delaySec, gainVal) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime + (delaySec || 0);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal || 0.12, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (e) {
+            // Ignore audio playback restrictions
+          }
+        }
+
+        playSelect() {
+          this.tone(520, 0.09, "triangle", 0, 0.09);
+        }
+
+        playCorrect() {
+          this.tone(587.33, 0.12, "triangle", 0, 0.12);
+          this.tone(880, 0.18, "triangle", 0.1, 0.13);
+        }
+
+        playWrong() {
+          this.tone(240, 0.16, "sawtooth", 0, 0.09);
+          this.tone(185, 0.22, "sawtooth", 0.13, 0.09);
+        }
+
+        playPass() {
+          this.tone(523.25, 0.14, "triangle", 0, 0.12);
+          this.tone(659.25, 0.14, "triangle", 0.12, 0.12);
+          this.tone(783.99, 0.24, "triangle", 0.24, 0.14);
+        }
+
+        playFail() {
+          this.tone(330, 0.16, "sine", 0, 0.11);
+          this.tone(277.18, 0.24, "sine", 0.15, 0.11);
+        }
+      }
+
+      const soundFX = new SoundFX();
+
+      const state = {
+        selectedSection: "signs",
+        mode: "section",
+        grading: "instant",
+        sessionQuestions: [],
+        answers: {},
+        currentIndex: 0,
+        submitted: false,
+        signFilter: "الكل"
+      };
+
+      function saveProgress() {
+        try {
+          const payload = {
+            selectedSection: state.selectedSection,
+            mode: state.mode,
+            grading: state.grading,
+            sessionQuestionIds: state.sessionQuestions.map((q) => q.id),
+            answers: state.answers,
+            currentIndex: state.currentIndex,
+            submitted: state.submitted,
+            signFilter: state.signFilter,
+            soundEnabled: soundFX.enabled
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (!saved || !Array.isArray(saved.sessionQuestionIds) || saved.sessionQuestionIds.length === 0) {
+            return false;
+          }
+
+          const restoredQuestions = saved.sessionQuestionIds
+            .map((id) => QUESTION_BY_ID.get(id))
+            .filter(Boolean);
+
+          if (restoredQuestions.length === 0) return false;
+
+          state.selectedSection = SECTIONS.some((s) => s.id === saved.selectedSection) ? saved.selectedSection : "signs";
+          state.mode = ["section", "full60", "all420"].includes(saved.mode) ? saved.mode : "section";
+          state.grading = ["instant", "end"].includes(saved.grading) ? saved.grading : "instant";
+          state.sessionQuestions = restoredQuestions;
+          state.answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
+          state.currentIndex = Math.min(Math.max(Number(saved.currentIndex) || 0, 0), restoredQuestions.length - 1);
+          state.submitted = Boolean(saved.submitted);
+          state.signFilter = typeof saved.signFilter === "string" ? saved.signFilter : "الكل";
+
+          if (typeof saved.soundEnabled === "boolean") {
+            soundFX.enabled = saved.soundEnabled;
+            document.getElementById("toggleSoundBtn").textContent = soundFX.enabled ? "الأصوات: مفعّلة" : "الأصوات: مكتومة";
+          }
+
+          document.getElementById("modeSelect").value = state.mode;
+          document.getElementById("gradingSelect").value = state.grading;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function buildSessionQuestions() {
+        if (state.mode === "full60") {
+          const picked = [];
+          const perSec = Math.floor(60 / SECTIONS.length);
+          SECTIONS.forEach((sec) => {
+            const list = ALL_QUESTIONS.filter((q) => q.sectionId === sec.id);
+            const shuffled = list.slice().sort(() => Math.random() - 0.5);
+            picked.push(...shuffled.slice(0, perSec));
+          });
+          const remainingPool = ALL_QUESTIONS
+            .filter((q) => !picked.some((p) => p.id === q.id))
+            .sort(() => Math.random() - 0.5);
+          picked.push(...remainingPool.slice(0, 60 - picked.length));
+          return picked.sort(() => Math.random() - 0.5);
+        }
+
+        if (state.mode === "all420") {
+          return ALL_QUESTIONS.slice();
+        }
+
+        return ALL_QUESTIONS.filter((q) => q.sectionId === state.selectedSection);
+      }
+
+      function startNewSession(playSound = true) {
+        state.mode = document.getElementById("modeSelect").value;
+        state.grading = document.getElementById("gradingSelect").value;
+        state.sessionQuestions = buildSessionQuestions();
+        state.answers = {};
+        state.currentIndex = 0;
+        state.submitted = false;
+        if (playSound) soundFX.playSelect();
+        saveProgress();
+        renderAll();
+      }
+
+      function renderSectionsGrid() {
+        const grid = document.getElementById("sectionsGrid");
+        grid.innerHTML = "";
+        SECTIONS.forEach((sec) => {
+          const count = ALL_QUESTIONS.filter((q) => q.sectionId === sec.id).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "section-box" + (state.mode === "section" && state.selectedSection === sec.id ? " active" : "");
+          btn.innerHTML = `
+            <div class="section-name">${sec.name}</div>
+            <div class="section-meta">${count} سؤالاً — ${sec.desc}</div>
+          `;
+          btn.addEventListener("click", () => {
+            state.selectedSection = sec.id;
+            state.mode = "section";
+            document.getElementById("modeSelect").value = "section";
+            soundFX.playSelect();
+            startNewSession(false);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateStats() {
+        const total = state.sessionQuestions.length;
+        let answered = 0;
+        let correct = 0;
+        let wrong = 0;
+
+        state.sessionQuestions.forEach((q) => {
+          const chosen = state.answers[q.id];
+          if (chosen !== undefined) {
+            answered++;
+            if (state.grading === "instant" || state.submitted) {
+              if (chosen === q.correctIndex) correct++;
+              else wrong++;
+            }
+          }
+        });
+
+        document.getElementById("statTotalQ").textContent = total;
+        document.getElementById("statAnswered").textContent = answered;
+        document.getElementById("statCorrect").textContent = correct;
+        document.getElementById("statWrong").textContent = wrong;
+      }
+
+      function renderQuestionCard() {
+        const q = state.sessionQuestions[state.currentIndex];
+        if (!q) return;
+
+        const signBox = document.getElementById("signBox");
+        signBox.innerHTML = `
+          <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">صورة الشاخصة المرورية</div>
+          <div class="sign-svg-wrap">${renderSignSvg(q.sign)}</div>
+          <div class="sign-title">${q.sign.name}</div>
+          <div class="sign-group">${q.sign.group}</div>
+          <p style="font-size:0.84rem; color:var(--text); margin:8px 0 0;">${q.sign.rule}</p>
+        `;
+
+        document.getElementById("qCategoryTag").textContent = q.sectionName;
+        document.getElementById("qNumberLabel").textContent = `السؤال ${state.currentIndex + 1} من ${state.sessionQuestions.length} (رقم ${q.id})`;
+        document.getElementById("qText").textContent = q.question;
+
+        const letters = ["أ", "ب", "ج", "د"];
+        const optionsList = document.getElementById("optionsList");
+        optionsList.innerHTML = "";
+
+        const chosen = state.answers[q.id];
+        const showCorrection = state.grading === "instant" || state.submitted;
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          if (showCorrection && chosen !== undefined) {
+            if (idx === q.correctIndex) {
+              btn.classList.add("correct");
+            } else if (idx === chosen && chosen !== q.correctIndex) {
+              btn.classList.add("wrong");
+            }
+          } else if (chosen === idx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            state.answers[q.id] = idx;
+            if (state.grading === "instant") {
+              if (idx === q.correctIndex) soundFX.playCorrect();
+              else soundFX.playWrong();
+            } else {
+              soundFX.playSelect();
+            }
+            saveProgress();
+            renderQuestionCard();
+            updateStats();
+            renderPalette();
+          });
+          optionsList.appendChild(btn);
+        });
+
+        const feedbackContainer = document.getElementById("feedbackContainer");
+        feedbackContainer.innerHTML = "";
+        if (showCorrection && chosen !== undefined) {
+          const isOk = chosen === q.correctIndex;
+          const div = document.createElement("div");
+          div.className = "feedback-box " + (isOk ? "ok" : "err");
+          div.innerHTML = `
+            <strong>${isOk ? "إجابة صحيحة!" : "إجابة غير صحيحة — الإجابة الصحيحة هي (" + letters[q.correctIndex] + "): " + q.options[q.correctIndex]}</strong>
+            <div style="margin-top:6px;">${q.explanation}</div>
+          `;
+          feedbackContainer.appendChild(div);
+        }
+
+        document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+        document.getElementById("nextBtn").disabled = state.currentIndex >= state.sessionQuestions.length - 1;
+      }
+
+      function renderPalette() {
+        const grid = document.getElementById("paletteGrid");
+        grid.innerHTML = "";
+        const showCorrection = state.grading === "instant" || state.submitted;
+
+        state.sessionQuestions.forEach((q, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-btn";
+          btn.textContent = idx + 1;
+
+          if (idx === state.currentIndex) btn.classList.add("current");
+          const chosen = state.answers[q.id];
+          if (chosen !== undefined) {
+            if (showCorrection) {
+              btn.classList.add(chosen === q.correctIndex ? "p-correct" : "p-wrong");
+            } else {
+              btn.classList.add("answered");
+            }
+          }
+
+          btn.addEventListener("click", () => {
+            state.currentIndex = idx;
+            soundFX.playSelect();
+            saveProgress();
+            renderQuestionCard();
+            renderPalette();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderReviewSection(playResultSound = false) {
+        let correctCount = 0;
+        state.sessionQuestions.forEach((q) => {
+          if (state.answers[q.id] === q.correctIndex) correctCount++;
+        });
+
+        const total = state.sessionQuestions.length;
+        const isFull60 = state.mode === "full60" || total === 60;
+        const passThreshold = isFull60 ? 51 : Math.ceil(total * 0.85);
+        const passed = correctCount >= passThreshold;
+
+        if (playResultSound) {
+          if (passed) soundFX.playPass();
+          else soundFX.playFail();
+        }
+
+        const summaryEl = document.getElementById("reviewSummary");
+        summaryEl.innerHTML = `
+          <div class="result-banner ${passed ? "pass" : "fail"}">
+            <h3 style="margin:0 0 6px; font-size:1.2rem;">${passed ? "ناجح — تهانينا باجتياز الاختبار" : "لم يتم الاجتياز بعد — واصل التدريب"}</h3>
+            <div>النتيجة: <strong>${correctCount}</strong> من <strong>${total}</strong> (حد النجاح المطلوب في هذه الجلسة: <strong>${passThreshold}</strong> — بدون مؤقت زمني).</div>
+          </div>
+        `;
+
+        const letters = ["أ", "ب", "ج", "د"];
+        const listEl = document.getElementById("reviewList");
+        listEl.innerHTML = "";
+
+        state.sessionQuestions.forEach((q, idx) => {
+          const chosen = state.answers[q.id];
+          const isOk = chosen === q.correctIndex;
+          const item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML = `
+            <div style="font-weight:800; margin-bottom:4px;">${idx + 1}. ${q.question} <span style="font-size:0.82rem; color:var(--muted);">[${q.sectionName}]</span></div>
+            <div style="font-size:0.9rem; color:${isOk ? "var(--success)" : "var(--danger)"}; font-weight:700;">
+              إجابتك: ${chosen !== undefined ? letters[chosen] + " — " + q.options[chosen] : "لم تتم الإجابة"}
+              ${!isOk ? " | الصحيحة: " + letters[q.correctIndex] + " — " + q.options[q.correctIndex] : ""}
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">${q.explanation}</div>
+          `;
+          listEl.appendChild(item);
+        });
+      }
+
+      function finishExamAndReview(switchTab = true) {
+        state.submitted = true;
+        saveProgress();
+        updateStats();
+        renderQuestionCard();
+        renderPalette();
+        renderReviewSection(true);
+
+        if (switchTab) {
+          activateTab("reviewTab");
+        }
+      }
+
+      function renderSignsGuide() {
+        const groups = ["الكل", "شواخص الأولوية", "شواخص المنع والتقييد", "الشواخص الإلزامية", "الشواخص التحذيرية", "الشواخص الإرشادية"];
+        const bar = document.getElementById("signsFilterBar");
+        bar.innerHTML = "";
+
+        groups.forEach((g) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn" + (state.signFilter === g ? " btn-primary" : "");
+          b.textContent = g;
+          b.addEventListener("click", () => {
+            state.signFilter = g;
+            soundFX.playSelect();
+            saveProgress();
+            renderSignsGuide();
+          });
+          bar.appendChild(b);
+        });
+
+        const grid = document.getElementById("signsGuideGrid");
+        grid.innerHTML = "";
+
+        const filtered = state.signFilter === "الكل"
+          ? SIGNS_CATALOG
+          : SIGNS_CATALOG.filter((s) => s.group === state.signFilter);
+
+        filtered.forEach((s) => {
+          const card = document.createElement("div");
+          card.className = "guide-item";
+          card.innerHTML = `
+            <div class="sign-svg-wrap small">${renderSignSvg(s)}</div>
+            <div class="sign-title">${s.name}</div>
+            <div class="sign-group">${s.group}</div>
+            <div style="font-size:0.88rem; color:var(--text);">${s.rule}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function activateTab(tabId) {
+        document.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.tab === tabId);
+        });
+        document.getElementById("examTab").classList.toggle("hidden", tabId !== "examTab");
+        document.getElementById("signsTab").classList.toggle("hidden", tabId !== "signsTab");
+        document.getElementById("reviewTab").classList.toggle("hidden", tabId !== "reviewTab");
+        if (tabId === "reviewTab") {
+          renderReviewSection(false);
+        }
+      }
+
+      function renderAll() {
+        renderSectionsGrid();
+        updateStats();
+        renderQuestionCard();
+        renderPalette();
+        renderSignsGuide();
+        renderReviewSection(false);
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          soundFX.playSelect();
+          activateTab(btn.dataset.tab);
+        });
+      });
+
+      document.getElementById("modeSelect").addEventListener("change", () => startNewSession(true));
+      document.getElementById("gradingSelect").addEventListener("change", (e) => {
+        state.grading = e.target.value;
+        soundFX.playSelect();
+        saveProgress();
+        updateStats();
+        renderQuestionCard();
+        renderPalette();
+      });
+
+      document.getElementById("startNewSessionBtn").addEventListener("click", () => startNewSession(true));
+      document.getElementById("finishExamBtn").addEventListener("click", () => finishExamAndReview(true));
+      document.getElementById("resetCurrentBtn").addEventListener("click", () => {
+        state.answers = {};
+        state.currentIndex = 0;
+        state.submitted = false;
+        soundFX.playSelect();
+        saveProgress();
+        renderAll();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          soundFX.playSelect();
+          saveProgress();
+          renderQuestionCard();
+          renderPalette();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (state.currentIndex < state.sessionQuestions.length - 1) {
+          state.currentIndex++;
+          soundFX.playSelect();
+          saveProgress();
+          renderQuestionCard();
+          renderPalette();
+        }
+      });
+
+      document.getElementById("clearAnsBtn").addEventListener("click", () => {
+        if (state.submitted) return;
+        const q = state.sessionQuestions[state.currentIndex];
+        if (q) {
+          delete state.answers[q.id];
+          soundFX.playSelect();
+          saveProgress();
+          updateStats();
+          renderQuestionCard();
+          renderPalette();
+        }
+      });
+
+      document.getElementById("toggleSoundBtn").addEventListener("click", (e) => {
+        soundFX.enabled = !soundFX.enabled;
+        e.target.textContent = soundFX.enabled ? "الأصوات: مفعّلة" : "الأصوات: مكتومة";
+        saveProgress();
+        if (soundFX.enabled) soundFX.playCorrect();
+      });
+
+      document.getElementById("testSoundBtn").addEventListener("click", () => {
+        soundFX.playCorrect();
+      });
+
+      document.getElementById("copyPhoneBtn").addEventListener("click", (e) => {
+        const phone = "0790952606";
+        const btn = e.currentTarget;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(phone).catch(() => {});
+          }
+        } catch (err) {
+          // Ignore clipboard errors
+        }
+        const prev = btn.textContent;
+        btn.textContent = "تم النسخ";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1500);
+      });
+
+      if (!loadProgress()) {
+        startNewSession(false);
+      } else {
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
